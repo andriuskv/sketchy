@@ -43,8 +43,9 @@ function GraceView({ item, state, skipWaiting, endPractice }: { item: PracticeSe
   if (state.stateId === LOADING && item.grace >= 60000) {
     gracePretty = formatDuration(graceWhole);
   }
+
   return (
-    <div className="practice-grace">
+    <div className={`practice-grace${state.stateId === CONTINUING ? " practice-grace-blur" : ""}`}>
       <div className="practice-grace-text">{state.stateText}</div>
       <div className="practice-grace-value">{gracePretty}</div>
       {state.stateId === STARTING || state.afterBreak ? (
@@ -214,15 +215,25 @@ export default function Practice({ practice, toggleAllImages, handleImageSelecti
   function handleMessage(event: MessageEvent) {
     if (event.data.id === "grace") {
       if (event.data.duration < 0) {
-        const duration = state.duration === -1 ? currentItem.duration : state.duration;
-        pip.handlePipPause(false);
-        setState({
-          ...state,
-          paused: false,
-          grace: -1,
-          duration
-        });
-        initWorker({ id: "duration", action: "start", duration, interval });
+        if (currentItem.duration < 0) {
+          pip.handlePipPause(false);
+          setState({
+            ...state,
+            paused: false,
+            grace: -1,
+            duration: -1
+          });
+        }
+        else {
+          const duration = state.duration === -1 ? currentItem.duration : state.duration;
+          setState({
+            ...state,
+            paused: false,
+            grace: -1,
+            duration
+          });
+          initWorker({ id: "duration", action: "start", duration, interval });
+        }
       }
       else {
         pip.updateGraceView(event.data.duration, state.stateText, state.grace < (currentItem as PracticeSession).grace - PAUSE_DURATION);

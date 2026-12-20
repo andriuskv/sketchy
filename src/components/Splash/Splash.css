@@ -89,6 +89,11 @@
   corner-shape: squircle;
   border: 1px solid light-dark(var(--color-black-2), var(--color-white-4));
   background-color: light-dark(var(--color-black-4), var(--color-black-8));
+
+  &.splash-last-used-disabled {
+    user-select: none;
+    pointer-events: none;
+  }
 }
 
 .splash-last-used-header {
@@ -113,4 +118,11 @@
     border-radius: 16px;
     corner-shape: squircle;
   }
+}
+
+.splash-loading {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
 }

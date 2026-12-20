@@ -15,7 +15,10 @@ export default function SessionInfo({ item, timeInMs = false, style, className, 
       ) : null}
       <div className="session-info-item">
         <Icon id="clock" title="Duration" size="16px"></Icon>
-        <div className="session-info-item-duration">{formatDuration(timeInMs ? Math.round(item.duration / 1000) : item.duration)}</div>
+        {item.duration < 0 ?
+          <div className="session-info-item-duration">∞</div> :
+          <div className="session-info-item-duration">{formatDuration(timeInMs ? Math.round(item.duration / 1000) : item.duration)}</div>
+        }
       </div>
       {item.randomizeFlip ? (
         <Icon id="mirror" className="session-info-item" title="Randomize flip" size="16px"></Icon>

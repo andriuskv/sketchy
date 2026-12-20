@@ -90,10 +90,12 @@ function App() {
   }
 
   async function loadImagesFromHandle(handle: FileSystemDirectoryEntry) {
+    setUploading(true);
     const newImages = await filesService.getItemsFromDirHandle(handle, images);
     const updatedImages = images.concat(newImages);
 
     setImages(updatedImages);
+    setUploading(false);
 
     const startImmediately = localStorage.getItem("startImmediately");
 
