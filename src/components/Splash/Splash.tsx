@@ -3,6 +3,7 @@ import * as dbService from "@/services/db";
 import FileUploadButton from "components/FileUploadButton/FileUploadButton";
 import FolderUploadButton from "components/FolderUploadButton/FolderUploadButton";
 import ThemeSelector from "components/ThemeSelector/ThemeSelector";
+import Icon from "components/Icon/Icon";
 import "./Splash.css";
 
 type Props = {
@@ -80,14 +81,14 @@ export default function Splash({ uploading, showFilePicker, showDirPicker, handl
           showDirPicker={showDirPicker} handleFileChange={handleFileChange} disabled={uploading} />
       </div>
       {lastUsed.length > 0 && (
-        <div className="splash-last-used">
+        <div className={`splash-last-used${uploading ? " splash-last-used-disabled" : ""}`}>
           <div className="splash-last-used-header">
             <p className="splash-last-used-head-title">Last used folders:</p>
             <button className="btn text-btn" onClick={clearLastUsed}>Clear</button>
           </div>
           <div className="splash-last-used-items">
             {lastUsed.map((item, index) => (
-              <button key={index} className="btn" onClick={() => loadLastDir(item)}>{item.handle.name}</button>
+              <button key={index} className="btn" onClick={() => loadLastDir(item)} disabled={uploading}>{item.handle.name}</button>
             ))}
           </div>
         </div>
@@ -101,6 +102,11 @@ export default function Splash({ uploading, showFilePicker, showDirPicker, handl
           <span className="label-right">Start immediately</span>
         </label>
       </div>
+      {uploading && (
+        <div className="splash-loading">
+          <Icon id="spinner" size="32px" />
+        </div>
+      )}
       <ThemeSelector />
     </main>
   );

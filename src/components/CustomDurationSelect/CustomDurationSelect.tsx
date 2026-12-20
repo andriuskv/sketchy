@@ -15,6 +15,7 @@ export default function CustomDurationSelect({ value, custom = false, handleSele
     <div className={`select-container${custom ? " custom" : ""}`}>
       {custom && <Icon id="menu" />}
       <select className="input select custom-duration-select" onChange={handleSelectChange} value={custom ? "custom" : value} name="durationSelect">
+        <option value="-1">∞</option>
         <option value="30">30 sec</option>
         <option value="60">1 min</option>
         <option value="120">2 min</option>

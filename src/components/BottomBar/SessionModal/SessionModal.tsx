@@ -21,7 +21,7 @@ export default function SessionModal({ modal, addSession, editSession, close, re
   function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
 
-    if (state.count < 1 || state.duration < 1 || state.grace < 1) {
+    if (state.count < 1 || (state.customDuration && state.duration < 1) || state.grace < 1) {
       setMessage("Session must have a count, duration and grace period of at least 1 second");
       return;
     }

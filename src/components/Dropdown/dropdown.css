@@ -25,7 +25,7 @@
     z-index: 100;
     inset: unset;
     position-area: bottom left;
-    position-visibility: anchors-visible;
+    position-visibility: anchor-visible;
     position-try-fallbacks: flip-block;
     translate: 30px;
   }

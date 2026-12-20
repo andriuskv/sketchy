@@ -38,6 +38,11 @@
   height: 100%;
   background-color: light-dark(var(--color-white), var(--color-grey-50));
 
+  &.practice-grace-blur {
+    background-color: light-dark(var(--color-white-60), var(--color-grey-90-50));
+    backdrop-filter: blur(16px) grayscale(100%);
+  }
+
   .btn.hidden {
     opacity: 0;
     visibility: hidden;
